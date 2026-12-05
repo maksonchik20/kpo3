@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ВышBuild{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+<body>
+  <header><a class="brand" href="/">ВышBuild<span>Проверка домашних работ</span></a><a href="/docs">API</a></header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>
