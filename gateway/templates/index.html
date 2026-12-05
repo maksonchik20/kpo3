@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Проверить работу</h1>
+<p class="muted">Загрузите Python-файл или ZIP с исходниками. Результат появится после проверки.</p>
+<form class="card" action="/submit" method="post" enctype="multipart/form-data">
+  <label>Студент<input name="student" required maxlength="120" placeholder="Иван Петров"></label>
+  <label>Задание<input name="assignment_id" required maxlength="120" placeholder="ДЗ-3"></label>
+  <label>Файл<input type="file" name="file" required></label>
+  <p class="muted">До 5 МиБ. Проверяем структуру и синтаксис, код не запускаем.</p>
+  <button type="submit">Проверить</button>
+</form>
+<h2>Сдачи по заданию</h2>
+<form class="search" action="/" method="get">
+  <label>Задание<input name="assignment_id" value="{{ assignment_id }}" required placeholder="ДЗ-3"></label>
+  <button type="submit">Показать</button>
+</form>
+{% if summary %}
+<p>Всего: <strong>{{ summary.total }}</strong> · Пройдено: {{ summary.passed }} · Не пройдено: {{ summary.failed }} · Ошибок сервиса: {{ summary.errors }} · Ожидают: {{ summary.pending }}</p>
+<div class="table-scroll"><table>
+  <thead><tr><th>Студент</th><th>Файл</th><th>Время (UTC)</th><th>Результат</th></tr></thead>
+  <tbody>{% for item in summary.submissions %}<tr>
+    <td>{{ item.student }}</td><td><a href="/reports/{{ item.id }}">{{ item.filename }}</a></td>
+    <td>{{ item.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+    <td>{% if item.success is sameas true %}<span class="badge passed">Пройдена</span>{% elif item.success is sameas false %}<span class="badge failed">Не пройдена</span>{% elif item.status == 'error' %}<span class="badge failed">Ошибка сервиса</span>{% else %}<span class="badge">Ожидание</span>{% endif %}</td>
+  </tr>{% else %}<tr><td colspan="4">По этому заданию пока нет сдач.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endif %}
+{% endblock %}

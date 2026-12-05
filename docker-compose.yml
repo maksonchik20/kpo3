@@ -1,0 +1,59 @@
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      DATA_DIR: /data
+      STORE_URL: http://store:8000
+      ANALYZE_URL: http://analyze:8000
+    volumes:
+      - submissions:/data
+    depends_on:
+      store:
+        condition: service_healthy
+      analyze:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/six')"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+  store:
+    build:
+      context: .
+      dockerfile: store/Dockerfile
+    ports:
+      - "127.0.0.1:8001:8000"
+    environment:
+      DATA_DIR: /data
+    volumes:
+      - artifacts:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/six')"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+  analyze:
+    build:
+      context: .
+      dockerfile: analyze/Dockerfile
+    ports:
+      - "127.0.0.1:8002:8000"
+    environment:
+      DATA_DIR: /data
+      STORE_URL: http://store:8000
+    volumes:
+      - reports:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/six')"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  submissions:
+  artifacts:
+  reports:

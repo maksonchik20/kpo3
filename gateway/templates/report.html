@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Отчёт — ВышBuild{% endblock %}
+{% block content %}
+<a href="/">← К сдачам</a>
+<h1>Отчёт о проверке</h1>
+<section class="card">
+  {% if result.success is sameas true %}<span class="badge passed">Проверка пройдена</span>{% elif result.success is sameas false %}<span class="badge failed">Проверка не пройдена</span>{% elif result.status == 'error' %}<span class="badge failed">Ошибка сервиса</span>{% else %}<span class="badge">Проверка не завершена</span>{% endif %}
+  <dl>
+    <dt>Студент</dt><dd>{{ result.student }}</dd>
+    <dt>Задание</dt><dd>{{ result.assignment_id }}</dd>
+    <dt>Файл</dt><dd>{{ result.filename }}</dd>
+    <dt>Сдано (UTC)</dt><dd>{{ result.created_at.strftime('%d.%m.%Y %H:%M:%S') }}</dd>
+    <dt>Номер сдачи</dt><dd class="identifier">{{ result.id }}</dd>
+  </dl>
+  {% if result.report %}<h2>Результат</h2><ul>{% for detail in result.report.details %}<li>{{ detail }}</li>{% endfor %}</ul>{% endif %}
+  {% if result.error %}<p>{{ result.error }}</p>{% endif %}
+</section>
+{% endblock %}

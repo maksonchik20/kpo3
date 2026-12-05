@@ -1,0 +1,39 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #233242; background: #f5f7fa; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header, main { max-width: 920px; margin: auto; padding: 28px 24px; }
+header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #dce3ea; }
+.brand { font-size: 24px; font-weight: 750; text-decoration: none; }
+.brand span { display: block; font-size: 13px; font-weight: 400; color: #617185; margin-top: 4px; }
+a { color: #1958a3; }
+h1 { margin-top: 12px; font-size: 30px; }
+h2 { font-size: 21px; margin-top: 32px; }
+p, li { line-height: 1.6; }
+.muted { color: #617185; font-size: 14px; }
+.card { background: white; border: 1px solid #dce3ea; border-radius: 12px; padding: 24px; margin: 24px 0; }
+label { display: block; font-weight: 600; margin-bottom: 18px; }
+input { display: block; width: 100%; padding: 11px 12px; border: 1px solid #b7c4d2; border-radius: 6px; margin-top: 8px; font: inherit; background: white; }
+input[type=file] { font-size: 14px; }
+button { padding: 12px 20px; border: none; border-radius: 6px; background: #1958a3; color: white; font: inherit; cursor: pointer; }
+button:hover { background: #12427b; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #8bb9ef; outline-offset: 3px; }
+.search { display: flex; gap: 16px; align-items: end; }
+.search label { flex: 1; margin: 0; }
+.badge { display: inline-block; padding: 6px 10px; border-radius: 6px; font-size: 14px; background: #edf0f4; }
+.passed { color: #17613c; background: #e4f4eb; }
+.failed { color: #a12835; background: #fcebed; }
+dl { display: grid; grid-template-columns: 150px 1fr; gap: 14px; margin: 28px 0; }
+dt { color: #617185; }
+dd { margin: 0; overflow-wrap: anywhere; }
+.identifier { font-family: monospace; font-size: 13px; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { padding: 14px; text-align: left; border-bottom: 1px solid #dce3ea; overflow-wrap: anywhere; }
+th { font-size: 13px; color: #617185; }
+@media (max-width: 540px) {
+  header, main { padding: 20px 16px; }
+  .card { padding: 18px; }
+  dl { grid-template-columns: 1fr; gap: 6px; }
+  dd { margin-bottom: 12px; }
+  .search { flex-direction: column; align-items: stretch; }
+}
